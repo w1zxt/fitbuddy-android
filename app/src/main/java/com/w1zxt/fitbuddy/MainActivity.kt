@@ -76,10 +76,10 @@ private data class WorkoutPlan(
 
 @Composable
 private fun FitBuddyApp() {
-    var age by rememberSaveable { mutableStateOf("13") }
-    var height by rememberSaveable { mutableStateOf("172") }
-    var weight by rememberSaveable { mutableStateOf("75") }
-    var pullUps by rememberSaveable { mutableStateOf("2") }
+    var age by rememberSaveable { mutableStateOf("") }
+    var height by rememberSaveable { mutableStateOf("") }
+    var weight by rememberSaveable { mutableStateOf("") }
+    var pullUps by rememberSaveable { mutableStateOf("") }
     var level by rememberSaveable { mutableStateOf("Начинающий") }
     var goal by rememberSaveable { mutableStateOf("Подтянутое тело") }
     var equipment by rememberSaveable { mutableStateOf("Гантели дома") }
@@ -144,7 +144,7 @@ private fun FitBuddyApp() {
                     Text("ПОДОБРАТЬ ТРЕНИРОВКУ", fontWeight = FontWeight.Bold)
                 }
                 if (error.isNotEmpty()) Text(error, color = Color(0xFFFF9B91), fontSize = 13.sp)
-                plan?.let { WorkoutResult(it, age.toIntOrNull() ?: 13, height, weight, pullUps) }
+                plan?.let { WorkoutResult(it, age.toIntOrNull() ?: 18, height, weight, pullUps) }
                 Text(
                     "FitBuddy — помощник для планирования активности, а не медицинская рекомендация. При боли, головокружении или плохом самочувствии остановись и скажи взрослому.",
                     color = Muted, fontSize = 11.sp, lineHeight = 16.sp
