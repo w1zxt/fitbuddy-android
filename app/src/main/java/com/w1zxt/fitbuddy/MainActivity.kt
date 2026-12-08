@@ -227,7 +227,7 @@ private fun WorkoutResult(plan: WorkoutPlan, age: Int, height: String, weight: S
                     Text(day.subtitle, color = Muted, fontSize = 12.sp)
                     day.exercises.forEachIndexed { index, exercise ->
                         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text("\${index + 1}.", color = Lime, fontWeight = FontWeight.Bold)
+                            Text((index + 1).toString() + ".", color = Lime, fontWeight = FontWeight.Bold)
                             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(exercise.name, color = Color(0xFFEAF1E7), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                                 Text(exercise.dose, color = Lime, fontSize = 12.sp)
@@ -304,10 +304,16 @@ private fun buildPlan(profile: UserProfile): WorkoutPlan {
         "Не тренируйся через боль. Останавливайся при головокружении или плохом самочувствии. При травмах или заболеваниях согласуй нагрузку со специалистом."
     }
 
+    val pullUpNote = if (profile.pullUps <= 2) {
+        "Подтягивания пока не обязательны: сначала укрепи базовые движения."
+    } else {
+        "Учитываем твой текущий уровень подтягиваний и постепенно развиваем силу."
+    }
+
     return WorkoutPlan(
         title = if (youth) "Стартовый план для подростка" else "Стартовый план",
         frequency = if (youth) "2 силовые тренировки в неделю" else "2–3 силовые тренировки в неделю",
-        explanation = "$goalText \${if (profile.pullUps <= 2) "Подтягивания пока не обязательны: сначала укрепи базовые движения." else "Учитываем твой текущий уровень подтягиваний и постепенно развиваем силу."}",
+        explanation = "$goalText $pullUpNote",
         days = listOf(dayA, dayB),
         extraActivity = if (profile.goal == "Выносливость") {
             "Выбирай активность, которая нравится: танцы, шаги на месте, велосипед или подвижные игры. Начинай с комфортной продолжительности."
